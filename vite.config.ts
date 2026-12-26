@@ -35,6 +35,19 @@ const localBindingConfig = {
 };
 
 export default defineConfig(async () => {
+  // Vercel cannot run the Cloudflare Worker build below, so there Nitro writes
+  // `.vercel/output` instead. Vercel sets VERCEL=1 in its own builds.
+  if (process.env.VERCEL) {
+    const { nitro } = await import('nitro/vite');
+    // Bundled rather than external, or the @imports in globals.css do not resolve.
+    const resolve = { noExternal: ['tailwindcss', 'tw-animate-css', 'shadcn'] };
+    return {
+      css: { postcss: { plugins: [tailwindcss()] } },
+      environments: { rsc: { resolve }, ssr: { resolve } },
+      plugins: [vinext(), nitro({ preset: 'vercel' })],
+    };
+  }
+
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in ignored `.env*` files.
   process.env.WRANGLER_WRITE_LOGS ??= 'false';

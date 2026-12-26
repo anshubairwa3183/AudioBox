@@ -1,11 +1,14 @@
 /* The few things that change between releases live here. */
+const version = '1.1.0';
+
 export const site = {
   url: 'https://audiobox-app.ayushmaanrohila.chatgpt.site',
 
-  /* Where "Download for Windows" goes. Until this is a link to the installer, the
-     download section says "Coming soon" instead of offering a dead button. */
-  downloadUrl: '',
-  version: '2.7.0',
+  /* Where "Download for Windows" goes: the installer attached to the GitHub release
+     tagged v<version>. Publish that release before this site, or the button leads
+     nowhere. Set it to '' and the site says "Coming soon" instead. */
+  downloadUrl: `https://github.com/anshubairwa3183/AudioBox/releases/download/v${version}/AudioBox-Setup-${version}.exe`,
+  version,
   installerSize: '94 MB',
 
   /* To change the trailer, replace these files in /public/video (or point elsewhere). */
