@@ -6,6 +6,7 @@ const Icon = (props: SVGProps<SVGSVGElement>) => (
 export const SpeakerIcon = () => <Icon><rect x="6" y="2.500" width="12" height="19" rx="2.500" /><circle cx="12" cy="14.500" r="3.250" /><path d="M12 7v.01" /></Icon>;
 export const BluetoothIcon = () => <Icon><path d="m7 7 10 10-5 4.500v-19L17 7 7 17" /></Icon>;
 export const MonitorIcon = () => <Icon><rect x="2.500" y="4" width="19" height="13" rx="2" /><path d="M8.500 20.500h7M12 17v3.500" /></Icon>;
+export const PhoneIcon = () => <Icon><rect x="6.500" y="2.500" width="11" height="19" rx="2.500" /><path d="M11 18.500h2" /></Icon>;
 export const HeadphonesIcon = () => <Icon><path d="M3.500 15v-3a8.500 8.500 0 0 1 17 0v3" /><rect x="3.500" y="13.500" width="4" height="7" rx="1.750" /><rect x="16.500" y="13.500" width="4" height="7" rx="1.750" /></Icon>;
 export const MusicIcon = () => <Icon><path d="M9 18V5.500l11-2V16" /><circle cx="6.250" cy="18" r="2.750" /><circle cx="17.250" cy="16" r="2.750" /></Icon>;
 export const BrowserIcon = () => <Icon><rect x="2.500" y="4" width="19" height="16" rx="2.500" /><path d="M2.500 9h19M6 6.500v.01M9 6.500v.01" /></Icon>;

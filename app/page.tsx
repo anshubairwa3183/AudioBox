@@ -1,7 +1,7 @@
 import { Backdrop } from '@/components/site/backdrop';
 import { Dock } from '@/components/site/dock';
 import { GetIt } from '@/components/site/get-it';
-import { DownloadIcon, PlayIcon } from '@/components/site/icons';
+import { DownloadIcon, PhoneIcon, PlayIcon } from '@/components/site/icons';
 import { Motion } from '@/components/site/motion';
 import { PatchBay } from '@/components/site/patch-bay';
 import { Timing } from '@/components/site/timing';
@@ -15,6 +15,7 @@ const questions = [
   ['Can two browser tabs use different speakers?', 'No. Windows treats a browser as one app, so all its tabs play on the same speaker. Open one of them in a different browser or app and you can split them.'],
   ['Can I use both modes at once?', 'Not together. “Same sound everywhere” copies your main speaker to the others, which would mix your apps again. You can switch between the two at any time, and your choices are kept.'],
   ['Can each speaker have its own volume?', 'Yes, in “Choose per app”: every speaker gets a slider and a mute button for its Windows volume, so it affects every app playing there. In “Same sound everywhere”, one slider sets all the speakers except the main one, which Windows controls.'],
+  ['Is there a phone version?', 'Not yet. Android and iOS are coming soon. For now, AudioBox runs on Windows 10 and 11.'],
   ['Where does my audio go?', 'Nowhere. It stays on your PC. AudioBox does not use your microphone, and nothing is recorded or uploaded.'],
   ['Why might Windows show a warning when I install it?', 'The installer is not signed yet, so Windows does not recognise it and may stop it with a blue “Windows protected your PC” message. Select More info, then Run anyway. Only do this for the installer you downloaded from this page.'],
 ];
@@ -98,7 +99,12 @@ export default function Home() {
         <section id="download" className="download" data-scene="download">
           <h2 data-rise>You already own the speakers.</h2>
           <p>AudioBox gets them playing together.</p>
-          <GetIt />
+          <div className="platforms">
+            <GetIt />
+            {site.comingSoon.map((platform) => (
+              <p className="soon" key={platform}><PhoneIcon /><span>{platform} <small>Coming soon</small></span></p>
+            ))}
+          </div>
           <p className="facts">Version {site.version} <i /> {site.installerSize} <i /> Windows 10 or 11</p>
           {site.downloadUrl && (
             <p className="unsigned">This installer is not signed yet, so Windows may show a warning. If it does, select More info, then Run anyway.</p>

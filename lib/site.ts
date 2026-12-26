@@ -11,6 +11,7 @@ export const site = {
   downloadUrl: __HAS_INSTALLER__ ? `/download/${installer.file}` : '',
   version: installer.version,
   installerSize: installer.size,
+  comingSoon: ['Android', 'iOS'], // Shown beside the download, not as links.
 
   /* To change the trailer, replace these files in /public/video (or point elsewhere). */
   trailer: {
