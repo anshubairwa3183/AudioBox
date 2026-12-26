@@ -6,7 +6,7 @@
 
 <p align="center">
   Play your PC's sound on several speakers at once, or give each app its own speaker.<br>
-  For Windows 10 and 11.
+  For Windows 10 and 11. Android and iOS are coming soon.
 </p>
 
 <p align="center">
@@ -49,7 +49,7 @@ Your audio stays on your PC. AudioBox doesn't use the microphone, and it doesn't
 
 ## Good to know
 
-- **Windows only.** There is no Mac or phone version.
+- **Windows for now.** AudioBox runs on Windows 10 and 11. Android and iOS are coming soon. There is no Mac version.
 - **Bluetooth lag stays.** AudioBox makes the other speakers wait for the Bluetooth one, so in a video the sound can arrive slightly after the picture. For games, a wired speaker on its own is best.
 - **Browser tabs move together.** Windows treats a browser as one app. To split two tabs, open one of them in a different browser.
 - **One mode at a time.** Copying the main speaker would mix your apps together again, so the two modes can't run at once.
