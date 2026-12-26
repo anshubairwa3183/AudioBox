@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/postcss';
 import vinext from 'vinext';
 import { defineConfig } from 'vite';
 import hostingConfig from './.openai/hosting.json';
+import { getInstaller } from './scripts/get-installer';
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   '00000000-0000-4000-8000-000000000000';
@@ -35,6 +36,8 @@ const localBindingConfig = {
 };
 
 export default defineConfig(async () => {
+  const define = { __HAS_INSTALLER__: JSON.stringify(await getInstaller()) };
+
   // Vercel cannot run the Cloudflare Worker build below, so there Nitro writes
   // `.vercel/output` instead. Vercel sets VERCEL=1 in its own builds.
   if (process.env.VERCEL) {
@@ -42,6 +45,7 @@ export default defineConfig(async () => {
     // Bundled rather than external, or the @imports in globals.css do not resolve.
     const resolve = { noExternal: ['tailwindcss', 'tw-animate-css', 'shadcn'] };
     return {
+      define,
       css: { postcss: { plugins: [tailwindcss()] } },
       environments: { rsc: { resolve }, ssr: { resolve } },
       plugins: [vinext(), nitro({ preset: 'vercel' })],
@@ -58,6 +62,7 @@ export default defineConfig(async () => {
   const { cloudflare } = await import('@cloudflare/vite-plugin');
 
   return {
+    define,
     css: { postcss: { plugins: [tailwindcss()] } },
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }

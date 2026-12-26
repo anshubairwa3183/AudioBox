@@ -1,15 +1,16 @@
-/* The few things that change between releases live here. */
-const version = '1.1.0';
+import { installer } from './installer';
+
+/* Set by vite.config.ts: whether this build has the installer in public/download. */
+declare const __HAS_INSTALLER__: boolean;
 
 export const site = {
-  url: 'https://audiobox-app.ayushmaanrohila.chatgpt.site',
+  url: 'https://audio-box-psi.vercel.app',
 
-  /* Where "Download for Windows" goes: the installer attached to the GitHub release
-     tagged v<version>. Publish that release before this site, or the button leads
-     nowhere. Set it to '' and the site says "Coming soon" instead. */
-  downloadUrl: `https://github.com/anshubairwa3183/AudioBox/releases/download/v${version}/AudioBox-Setup-${version}.exe`,
-  version,
-  installerSize: '94 MB',
+  /* Where "Download for Windows" goes. Without an installer in the build it is empty and
+     the site says "Coming soon" instead. See docs/website.md. */
+  downloadUrl: __HAS_INSTALLER__ ? `/download/${installer.file}` : '',
+  version: installer.version,
+  installerSize: installer.size,
 
   /* To change the trailer, replace these files in /public/video (or point elsewhere). */
   trailer: {
